@@ -1,0 +1,133 @@
+{
+  "key": "functional-medicine-vs-conventional-medicine",
+  "path": "/functional-medicine-vs-conventional-medicine/",
+  "liveUrl": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/",
+  "isPost": true,
+  "title": "Functional Medicine vs. Conventional Medicine: What's the Difference? | Dr. Autoimmune",
+  "metaDescription": "Compare functional medicine vs. conventional medicine, learn how both approaches can work together, and see how root-cause care supports autoimmune health.",
+  "canonical": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/",
+  "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+  "openGraph": {
+    "locale": "en_US",
+    "type": "article",
+    "title": "Functional Medicine vs. Conventional Medicine: What's the Difference?",
+    "description": "Compare functional medicine vs. conventional medicine, learn how both approaches can work together, and see how root-cause care supports autoimmune health.",
+    "url": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/",
+    "site_name": "Dr. Autoimmune",
+    "updated_time": "2026-11-27T16:00:00+00:00",
+    "image": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+    "image:secure_url": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+    "image:width": "1672",
+    "image:height": "941",
+    "image:alt": "Man standing on a sunlit park path with his hands in his pockets",
+    "image:type": "image/png"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Functional Medicine vs. Conventional Medicine: What's the Difference?",
+    "description": "Compare functional medicine vs. conventional medicine, learn how both approaches can work together, and see how root-cause care supports autoimmune health.",
+    "image": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+    "label1": "Written by",
+    "data1": "Dr. Autoimmune",
+    "label2": "Time to read",
+    "data2": "3 minutes"
+  },
+  "jsonLd": [
+    {
+      "source": null,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": [
+              "Person",
+              "Organization"
+            ],
+            "@id": "https://drautoimmune.com/#person",
+            "name": "Dr. Autoimmune"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://drautoimmune.com/#website",
+            "url": "https://drautoimmune.com",
+            "name": "Dr. Autoimmune",
+            "publisher": {
+              "@id": "https://drautoimmune.com/#person"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "ImageObject",
+            "@id": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+            "url": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+            "width": "1672",
+            "height": "941",
+            "caption": "Man standing on a sunlit park path with his hands in his pockets",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/#webpage",
+            "url": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/",
+            "name": "Functional Medicine vs. Conventional Medicine: What's the Difference?",
+            "datePublished": "2026-11-27T16:00:00+00:00",
+            "dateModified": "2026-11-27T16:00:00+00:00",
+            "isPartOf": {
+              "@id": "https://drautoimmune.com/#website"
+            },
+            "primaryImageOfPage": {
+              "@id": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png"
+            },
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "Functional Medicine vs. Conventional Medicine: What's the Difference?",
+            "datePublished": "2026-11-27T16:00:00+00:00",
+            "dateModified": "2026-11-27T16:00:00+00:00",
+            "articleSection": "Uncategorized",
+            "author": {
+              "@id": "https://drautoimmune.com/#person",
+              "name": "Dr. Autoimmune"
+            },
+            "publisher": {
+              "@id": "https://drautoimmune.com/#person"
+            },
+            "description": "Compare functional medicine vs. conventional medicine, learn how both approaches can work together, and see how root-cause care supports autoimmune health.",
+            "name": "Functional Medicine vs. Conventional Medicine: What's the Difference?",
+            "@id": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/#richSnippet",
+            "isPartOf": {
+              "@id": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/#webpage"
+            },
+            "image": {
+              "@id": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png"
+            },
+            "inLanguage": "en-US",
+            "mainEntityOfPage": {
+              "@id": "https://drautoimmune.com/functional-medicine-vs-conventional-medicine/#webpage"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "videos": [],
+  "images": [
+    {
+      "src": "/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+      "alt": "Man standing on a sunlit park path with his hands in his pockets",
+      "originalUrl": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+      "originalFilename": "hero.png"
+    }
+  ],
+  "bodyMarkdown": "## Functional Medicine vs. Conventional Medicine: Looking at Your Health from a New Perspective\n\nWhen you aren't feeling well, the traditional healthcare path is straightforward: identify the symptom, match it to a diagnosis, and prescribe a medication to manage it.\n\nConventional medicine excels at acute care, emergency interventions, diagnostics, and life-saving treatments. Yet for millions of people dealing with chronic autoimmune, thyroid, or digestive issues, symptom management alone leaves a major question unanswered: Why is this happening in the first place?\n\nIf you have been collecting prescriptions or bouncing between specialists without understanding how your symptoms connect, exploring a functional medicine perspective can change your trajectory.\n\n## What Is Conventional Medicine?\n\nConventional medicine focuses on diagnosing specific diseases and using standardized, evidence-based protocols—primarily pharmaceuticals and surgical procedures—to suppress symptoms or slow disease progression.\n\nIn an autoimmune context, this often means medications designed to calm an overactive immune response or replace a single hormone. These tools can be vital for protecting tissues and stabilizing severe flares, especially during acute stages.\n\n## What Makes Functional Medicine Different?\n\nRather than viewing the body as separate, isolated organs, functional medicine looks at your biology as an interconnected web. It asks why a system lost balance and investigates the underlying triggers—such as gut permeability, chronic infections, nutrient deficiencies, blood sugar swings, environmental toxins, and chronic stress.\n\nInstead of a one-size-fits-all protocol, functional care builds a personalized strategy around your genetics, health history, lab patterns, and daily lifestyle.\n\n## Key Differences at a Glance\n\n| Feature | Conventional Medicine | Functional Medicine |\n| --- | --- | --- |\n| Primary Focus | Identifying and managing specific diseases | Uncovering and addressing root causes |\n| View of the Body | Organ-by-organ, specialty-based | Whole-body, interconnected systems |\n| Lab Interpretation | Broad disease-screening ranges | Optimal functional ranges + deeper biomarkers |\n| Core Tools | Medications, surgery, acute interventions | Targeted nutrition, lifestyle, supplementation, advanced testing |\n| Patient Experience | Brief appointments focused on symptom control | In-depth health timeline and collaborative partnership |\n\n## Why a Whole-Body View Matters in Autoimmunity\n\nAutoimmune conditions rarely stay confined to one symptom. Someone with autoimmune thyroiditis might struggle with digestive bloating, joint aches, anxiety, and hair thinning all at once. Because roughly 70% of the immune system interacts directly with the digestive tract, supporting gut integrity and lowering systemic inflammation often improves symptoms across multiple body systems. You can learn more about these connections in [The Hidden Link Between Gut Health and Autoimmune Disease](/the-hidden-link-between-gut-health-and-autoimmune-disease/).\n\n## Can Functional and Conventional Medicine Work Together?\n\nYes—they are not an \"either/or\" choice. Many patients benefit most when functional medicine works alongside their conventional care. You can safely continue necessary prescribed medications and specialist monitoring while using targeted nutrition, gut repair, stress regulation, and root-cause testing to reduce flare triggers and improve daily quality of life.\n\n## Explore a Personalized Path with Dr. Autoimmune\n\nLed by Dr. Ian Hollaman, DC, MSc, FMCP, the team at Dr. Autoimmune works with individuals navigating complex autoimmune, thyroid, gastrointestinal, and chronic inflammatory conditions. Through comprehensive evaluations, targeted testing, and personalized nutrition and lifestyle guidance, we help you understand the story behind your symptoms.\n\nReady to look at your health from a root-cause perspective? Explore [our services](/services/) and schedule your free [Discovery Call](/discovery-call/) to speak directly with our team.\n",
+  "featuredImage": {
+    "src": "/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+    "alt": "Man standing on a sunlit park path with his hands in his pockets",
+    "originalUrl": "https://drautoimmune.com/images/migrated/functional-medicine-vs-conventional-medicine/hero.png",
+    "originalFilename": "hero.png"
+  },
+  "datePublished": "2026-11-27T16:00:00+00:00",
+  "dateModified": "2026-11-27T16:00:00+00:00",
+  "readingTime": "3 minutes"
+}
