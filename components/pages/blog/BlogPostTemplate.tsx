@@ -13,7 +13,7 @@ import ReadingProgressBar from "@/components/ui/ReadingProgressBar";
 import BlogMarkdown from "./BlogMarkdown";
 import BlogCard from "./BlogCard";
 import type { PageContent } from "@/lib/content";
-import { formatBlogDate, stripSiteSuffix, type BlogPostSummary } from "@/lib/blog-posts";
+import { stripSiteSuffix, type BlogPostSummary } from "@/lib/blog-posts";
 import { splitMarkdownSections } from "@/lib/markdown-sections";
 import { DISCOVERY_CALL_HREF } from "@/components/layout/nav-links";
 import { withUnifiedMedicalClinic } from "@/lib/organization-jsonld";
@@ -46,14 +46,12 @@ function FeaturedImage({ src, alt }: { src: string; alt: string }) {
 }
 
 /** Dark gradient hero band matching `InnerPageHero`'s visual language, with
- * an added byline row (publish date + reading time) specific to posts. */
+ * an added byline row (reading time) specific to posts. */
 function PostHero({
   title,
-  date,
   readingTime,
 }: {
   title: string;
-  date: string | null;
   readingTime: string | null;
 }) {
   const reduce = useReducedMotion();
@@ -92,11 +90,9 @@ function PostHero({
         >
           <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-white/70 sm:text-sm">Blog</p>
           <h1 className="mt-4 text-3xl font-extrabold text-white sm:text-4xl md:text-5xl">{title}</h1>
-          {(date || readingTime) && (
+          {readingTime && (
             <div className="mt-5 flex items-center justify-center gap-3 text-sm text-white/75">
-              {date && <span>{date}</span>}
-              {date && readingTime && <span aria-hidden="true">•</span>}
-              {readingTime && <span>{readingTime}</span>}
+              <span>{readingTime}</span>
             </div>
           )}
         </motion.div>
@@ -160,7 +156,7 @@ function RecentBlogsSidebar({ posts: recent }: { posts: BlogPostSummary[] }) {
 
 /**
  * Shared bespoke template for every blog post. Renders a dark
- * gradient title hero (date + reading time byline), a Ken-Burns featured
+ * gradient title hero (reading time byline), a Ken-Burns featured
  * image, the post body (split into `##`-bounded sections, each its own
  * scroll-triggered fade-up), a "Recent Blogs" sidebar with a staggered
  * entrance, a mid-article CTA banner, and a top reading-progress bar.
@@ -174,7 +170,6 @@ export default function BlogPostTemplate({
   recentPosts: BlogPostSummary[];
 }) {
   const title = stripSiteSuffix(page.title);
-  const date = formatBlogDate(page.datePublished ?? null);
   const readingTime = page.readingTime ?? null;
   const sections = splitMarkdownSections(page.bodyMarkdown);
 
@@ -182,7 +177,7 @@ export default function BlogPostTemplate({
     <>
       <JsonLd blocks={withUnifiedMedicalClinic(page.jsonLd)} />
       <ReadingProgressBar />
-      <PostHero title={title} date={date} readingTime={readingTime} />
+      <PostHero title={title} readingTime={readingTime} />
 
       <Section bg="white" className="relative">
         <SectionAmbient tone="sage" variant="dots" />

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import Badge from "@/components/ui/Badge";
-import { formatBlogDate, type BlogPostSummary } from "@/lib/blog-posts";
+import { type BlogPostSummary } from "@/lib/blog-posts";
 
 /**
  * Post-preview card. `variant="grid"` is the full hub-grid card (image +
@@ -16,7 +15,6 @@ export default function BlogCard({
   post: BlogPostSummary;
   variant?: "grid" | "compact";
 }) {
-  const date = formatBlogDate(post.datePublished);
   const href = `/blog/${post.slug}/`;
 
   if (variant === "compact") {
@@ -40,7 +38,6 @@ export default function BlogCard({
           <p className="line-clamp-2 text-sm font-medium leading-snug text-ink group-hover:text-primary">
             {post.title}
           </p>
-          {date && <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-ink-soft">{date}</p>}
         </div>
       </Link>
     );
@@ -63,7 +60,6 @@ export default function BlogCard({
         )}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6">
-        {date && <Badge tone="neutral">{date}</Badge>}
         <h3 className="text-lg font-extrabold leading-snug text-ink transition-colors group-hover:text-primary">
           {post.title}
         </h3>
