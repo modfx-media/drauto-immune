@@ -36,6 +36,8 @@ interface InnerPageHeroProps {
   };
   /** Renders the site wordmark as a centered white watermark in the background instead of a photo. Ignored if `image` is set. */
   logo?: boolean;
+  /** Shorter band, for listing pages where the content below should be visible on load. */
+  compact?: boolean;
 }
 
 /** Renders `title` with the `accent` substring (if present) styled via `Accent`. */
@@ -65,11 +67,11 @@ function Headline({ title, accent }: { title: string; accent?: string }) {
  * Motion; respects `prefers-reduced-motion` by rendering in its final,
  * settled state immediately instead of animating.
  */
-export default function InnerPageHero({ eyebrow, title, accent, subhead, image, logo }: InnerPageHeroProps) {
+export default function InnerPageHero({ eyebrow, title, accent, subhead, image, logo, compact }: InnerPageHeroProps) {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden py-section-xl md:py-section-2xl">
+    <section className={`relative overflow-hidden ${compact ? "py-section-lg" : "py-section-xl md:py-section-2xl"}`}>
       {image && (
         <div
           // Decorative when alt is empty; otherwise expose the image to AT/SEO.
