@@ -10,6 +10,8 @@ const TITLE = "Career Opportunities at Dr. Autoimmune";
 const DESCRIPTION =
   "Dr. Autoimmune is hiring a full-time, 100% remote Metabolic Coordinator (clinical nutritionist). See the role, pay, benefits, and how to apply.";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/careers", {
     title: `${TITLE} | Metabolic Coordinator`,

@@ -1,3 +1,4 @@
+import { globalHooks } from "@/lib/cms/revalidate";
 import type { GlobalConfig } from "payload";
 
 const navItemFields = [
@@ -21,6 +22,7 @@ export const Header: GlobalConfig = {
   access: {
     read: () => true,
   },
+  hooks: globalHooks("header"),
   fields: [
     {
       name: "nav",

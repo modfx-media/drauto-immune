@@ -6,6 +6,8 @@ import BookAnAppointmentPage from "@/components/pages/BookAnAppointmentPage";
 import { buildMetadata } from "@/lib/content";
 import { buildBookAnAppointmentJsonLd } from "@/lib/marketing-jsonld";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/book-an-appointment", () => buildMetadata("book-an-appointment"));
 }

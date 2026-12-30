@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { isCodeOwnedMatrixPath } from "@/lib/cms/matrix-paths";
 import { queryRoutedContentByPath } from "@/lib/cms/queries";
+import { isProductionBuild } from "@/lib/cms/safe";
 import { normalizeCmsPath, publicUrlFromCmsPath } from "@/lib/cms/url";
 import { resolveSeoDescription, resolveSeoTitle } from "@/lib/cms/seo-resolve";
 
@@ -62,7 +63,17 @@ export async function cmsMetadata(
   fallback: Metadata | (() => Metadata | Promise<Metadata>),
 ): Promise<Metadata> {
   const resolved = typeof fallback === "function" ? await fallback() : fallback;
-  const routed = await queryRoutedContentByPath(path);
-  if (!routed) return resolved;
-  return metaFromDoc(routed.doc, resolved, path);
+  try {
+    const routed = await queryRoutedContentByPath(path);
+    if (!routed) return resolved;
+    return metaFromDoc(routed.doc, resolved, path);
+  } catch (error) {
+    // Build must still emit designed metadata when the database is unreachable.
+    // At runtime, rethrow so ISR keeps the last good title/canonical/robots.
+    if (isProductionBuild()) {
+      console.error("[cms]", error);
+      return resolved;
+    }
+    throw error;
+  }
 }

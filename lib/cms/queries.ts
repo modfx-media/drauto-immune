@@ -1,4 +1,6 @@
-import { draftMode } from "next/headers";
+import { unstable_cache } from "next/cache";
+import type { Where } from "payload";
+import { cmsCacheOptions } from "@/lib/cms/cache";
 import { withCMS } from "@/lib/cms/safe";
 import { normalizeCmsPath } from "@/lib/cms/url";
 
@@ -17,63 +19,6 @@ export type CmsPostSummary = {
   metaImageAlt: string | null;
 };
 
-export async function queryRoutedContentByPath(path: string): Promise<RoutedDoc | null> {
-  if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) return null;
-
-  return withCMS(async () => {
-    const normalized = normalizeCmsPath(path);
-    if (!normalized) return null;
-
-    const [{ getPayload }, { default: config }] = await Promise.all([
-      import("payload"),
-      import("@payload-config"),
-    ]);
-    const payload = await getPayload({ config });
-    const { isEnabled } = await draftMode();
-
-    const findArgs = {
-      where: { path: { equals: normalized } },
-      limit: 1,
-      pagination: false as const,
-      draft: isEnabled,
-      overrideAccess: isEnabled,
-    };
-
-    const pages = await payload.find({ collection: "pages", ...findArgs });
-    const page = pages.docs[0];
-    if (page) return { collection: "pages", doc: page as unknown as Record<string, unknown> };
-
-    const posts = await payload.find({ collection: "posts", ...findArgs });
-    const post = posts.docs[0];
-    if (post) return { collection: "posts", doc: post as unknown as Record<string, unknown> };
-
-    // Public blog URLs are /blog/:slug, but some CMS docs still store path as /:slug.
-    const blogSlug = normalized.match(/^\/blog\/([^/]+)$/)?.[1];
-    if (blogSlug) {
-      const aliased = await payload.find({
-        collection: "posts",
-        where: {
-          or: [
-            { slug: { equals: blogSlug } },
-            { path: { equals: `/${blogSlug}` } },
-            { path: { equals: `/blog/${blogSlug}` } },
-          ],
-        },
-        limit: 1,
-        pagination: false,
-        draft: isEnabled,
-        overrideAccess: isEnabled,
-      });
-      const aliasedPost = aliased.docs[0];
-      if (aliasedPost) {
-        return { collection: "posts", doc: aliasedPost as unknown as Record<string, unknown> };
-      }
-    }
-
-    return null;
-  }, null);
-}
-
 export type SitemapDoc = {
   path: string;
   updatedAt?: string;
@@ -82,16 +27,108 @@ export type SitemapDoc = {
   excludeFromSitemap: boolean;
 };
 
-/** Published posts for the blog hub + generateStaticParams (future-dated filtered by plugin). */
-export async function queryPublishedPosts(): Promise<CmsPostSummary[] | null> {
-  if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) return null;
+export type CmsGlobalSlug = "header" | "footer";
 
+type LookupMode = "published" | "draft";
+
+function cmsConfigured(): boolean {
+  return Boolean(process.env.DATABASE_URL && process.env.PAYLOAD_SECRET);
+}
+
+async function getCmsPayload() {
+  const [{ getPayload }, { default: config }] = await Promise.all([
+    import("payload"),
+    import("@payload-config"),
+  ]);
+  return getPayload({ config });
+}
+
+function scopeToMode(where: Where, mode: LookupMode): Where {
+  if (mode === "draft") return where;
+  return { and: [where, { _status: { equals: "published" } }] };
+}
+
+async function findOne(
+  payload: Awaited<ReturnType<typeof getCmsPayload>>,
+  collection: "pages" | "posts",
+  where: Where,
+  mode: LookupMode,
+): Promise<Record<string, unknown> | null> {
+  const result = await payload.find({
+    collection,
+    where: scopeToMode(where, mode),
+    limit: 1,
+    pagination: false,
+    draft: mode === "draft",
+    overrideAccess: mode === "draft",
+  });
+  return (result.docs[0] as unknown as Record<string, unknown> | undefined) ?? null;
+}
+
+async function findRoutedDoc(
+  payload: Awaited<ReturnType<typeof getCmsPayload>>,
+  normalized: string,
+  mode: LookupMode,
+): Promise<RoutedDoc | null> {
+  const pathWhere: Where = { path: { equals: normalized } };
+
+  const page = await findOne(payload, "pages", pathWhere, mode);
+  if (page) return { collection: "pages", doc: page };
+
+  const post = await findOne(payload, "posts", pathWhere, mode);
+  if (post) return { collection: "posts", doc: post };
+
+  // Public blog URLs are /blog/:slug, but some CMS docs still store path as /:slug.
+  const blogSlug = normalized.match(/^\/blog\/([^/]+)$/)?.[1];
+  if (blogSlug) {
+    const aliased = await findOne(
+      payload,
+      "posts",
+      {
+        or: [
+          { slug: { equals: blogSlug } },
+          { path: { equals: `/${blogSlug}` } },
+          { path: { equals: `/blog/${blogSlug}` } },
+        ],
+      },
+      mode,
+    );
+    if (aliased) return { collection: "posts", doc: aliased };
+  }
+
+  return null;
+}
+
+const loadPublishedRoutedContent = unstable_cache(
+  async (normalized: string): Promise<RoutedDoc | null> => {
+    const payload = await getCmsPayload();
+    return findRoutedDoc(payload, normalized, "published");
+  },
+  ["cms-routed-content"],
+  cmsCacheOptions("cms:pages", "cms:posts"),
+);
+
+export async function queryRoutedContentByPath(path: string): Promise<RoutedDoc | null> {
+  if (!cmsConfigured()) return null;
+  const normalized = normalizeCmsPath(path);
+  if (!normalized) return null;
+  return withCMS(() => loadPublishedRoutedContent(normalized));
+}
+
+/** Editor-only lookup for /next/draft. Never cached and never used by public routes. */
+export async function queryDraftRoutedContentByPath(path: string): Promise<RoutedDoc | null> {
+  if (!cmsConfigured()) return null;
+  const normalized = normalizeCmsPath(path);
+  if (!normalized) return null;
   return withCMS(async () => {
-    const [{ getPayload }, { default: config }] = await Promise.all([
-      import("payload"),
-      import("@payload-config"),
-    ]);
-    const payload = await getPayload({ config });
+    const payload = await getCmsPayload();
+    return findRoutedDoc(payload, normalized, "draft");
+  });
+}
+
+const loadPublishedPosts = unstable_cache(
+  async (): Promise<CmsPostSummary[]> => {
+    const payload = await getCmsPayload();
     const result = await payload.find({
       collection: "posts",
       where: {
@@ -140,7 +177,15 @@ export async function queryPublishedPosts(): Promise<CmsPostSummary[] | null> {
         } satisfies CmsPostSummary;
       })
       .filter((entry): entry is CmsPostSummary => Boolean(entry));
-  }, null);
+  },
+  ["cms-published-posts"],
+  cmsCacheOptions("cms:posts"),
+);
+
+/** Published posts for the blog hub + generateStaticParams (future-dated filtered by plugin). */
+export async function queryPublishedPosts(): Promise<CmsPostSummary[] | null> {
+  if (!cmsConfigured()) return null;
+  return withCMS(() => loadPublishedPosts());
 }
 
 export async function queryPublishedPostSlugs(): Promise<string[]> {
@@ -149,17 +194,11 @@ export async function queryPublishedPostSlugs(): Promise<string[]> {
   return posts.map((post) => post.slug);
 }
 
-export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
-  if (!process.env.DATABASE_URL || !process.env.PAYLOAD_SECRET) return null;
-
-  return withCMS(async () => {
-    const [{ getPayload }, { default: config }] = await Promise.all([
-      import("payload"),
-      import("@payload-config"),
-    ]);
-    const payload = await getPayload({ config });
-    const where = {
-      and: [{ path: { exists: true } }],
+const loadSitemapEntries = unstable_cache(
+  async (): Promise<SitemapDoc[]> => {
+    const payload = await getCmsPayload();
+    const where: Where = {
+      and: [{ path: { exists: true } }, { _status: { equals: "published" } }],
     };
 
     const [pages, posts] = await Promise.all([
@@ -170,6 +209,7 @@ export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
         pagination: false,
         draft: false,
         depth: 0,
+        overrideAccess: false,
       }),
       payload.find({
         collection: "posts",
@@ -178,6 +218,7 @@ export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
         pagination: false,
         draft: false,
         depth: 0,
+        overrideAccess: false,
       }),
     ]);
 
@@ -197,5 +238,27 @@ export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
     return [...pages.docs, ...posts.docs]
       .map((doc) => mapDoc(doc as unknown as Record<string, unknown>))
       .filter((entry): entry is SitemapDoc => Boolean(entry));
-  }, null);
+  },
+  ["cms-sitemap-entries"],
+  cmsCacheOptions("cms:pages", "cms:posts"),
+);
+
+export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
+  if (!cmsConfigured()) return null;
+  return withCMS(() => loadSitemapEntries());
+}
+
+const loadGlobal = unstable_cache(
+  async (slug: CmsGlobalSlug): Promise<Record<string, unknown>> => {
+    const payload = await getCmsPayload();
+    const global = await payload.findGlobal({ slug, draft: false, overrideAccess: false });
+    return global as unknown as Record<string, unknown>;
+  },
+  ["cms-global"],
+  cmsCacheOptions("cms:globals"),
+);
+
+export async function queryGlobal(slug: CmsGlobalSlug): Promise<Record<string, unknown> | null> {
+  if (!cmsConfigured()) return null;
+  return withCMS(() => loadGlobal(slug));
 }

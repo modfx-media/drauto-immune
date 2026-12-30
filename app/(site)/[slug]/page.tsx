@@ -10,7 +10,7 @@ import { getRecentBlogPosts } from "@/lib/blog-posts-server";
 
 /** CMS-only posts resolve at request time — do not hit the DB in generateStaticParams (Vercel build). */
 export const dynamicParams = true;
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return blogPostSlugs.map((slug) => ({ slug }));
@@ -42,7 +42,7 @@ export default async function BlogPostPage({
   // CMSRoute overlays published CMS docs; PostNotFound runs only when CMS misses.
   if (!isBlogPostSlug(slug)) {
     return (
-      <CMSRoute path={path}>
+      <CMSRoute path={path} missing="notFound">
         <PostNotFound />
       </CMSRoute>
     );

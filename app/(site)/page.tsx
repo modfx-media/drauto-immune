@@ -19,6 +19,8 @@ import { buildMetadata, getPageContent } from "@/lib/content";
 import { getDisplayedGoogleReviews, withGoogleReviewsSchema } from "@/lib/google-reviews";
 import { withUnifiedMedicalClinic } from "@/lib/organization-jsonld";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/", () => buildMetadata("home"));
 }

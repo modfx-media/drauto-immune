@@ -101,7 +101,7 @@ export const BROKEN_BACKLINK_REDIRECTS: SeoRedirect[] = [
 /**
  * Case-only path fixes. Must NOT go through next.config redirects — Next
  * matches those case-insensitively, which would 301-loop the live lowercase
- * canonical (e.g. `/graves-disease/`). Applied in middleware.ts with exact
+ * canonical (e.g. `/graves-disease/`). Applied in proxy.ts with exact
  * pathname matching instead.
  */
 export const CASE_VARIANT_REDIRECTS: SeoRedirect[] = [

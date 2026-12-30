@@ -6,6 +6,8 @@ import BookNewPatientEvaluationPage from "@/components/pages/BookNewPatientEvalu
 import { buildMetadata } from "@/lib/content";
 import { buildBookNewPatientEvaluationJsonLd } from "@/lib/marketing-jsonld";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/book-new-patient-evaluation", () =>
     buildMetadata("book-new-patient-evaluation"),

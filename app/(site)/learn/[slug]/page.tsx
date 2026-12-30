@@ -8,6 +8,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { buildLearnJsonLd } from "@/lib/learn-jsonld";
 import { SITE_URL } from "@/lib/site";
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return getLearnSlugs().map((slug) => ({ slug }));
 }

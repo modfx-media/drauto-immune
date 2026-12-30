@@ -4,6 +4,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { buildMetadata } from "@/lib/content";
 import { getConditionEnrichment } from "@/content/condition-enrichment";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const enrichment = getConditionEnrichment("raynauds-phenomenon");
   const fallback = buildMetadata("raynauds-phenomenon");

@@ -1,5 +1,6 @@
 import Header from "@/components/layout/Header";
-import { withCMS } from "@/lib/cms/safe";
+import { queryGlobal } from "@/lib/cms/queries";
+import { serveUncachedFallback } from "@/lib/cms/safe";
 import type { NavItem } from "@/components/layout/nav-links";
 
 type NavRow = {
@@ -11,17 +12,12 @@ type NavRow = {
 };
 
 export default async function SiteHeader() {
-  const header =
-    process.env.DATABASE_URL && process.env.PAYLOAD_SECRET
-      ? await withCMS(async () => {
-          const [{ getPayload }, { default: config }] = await Promise.all([
-            import("payload"),
-            import("@payload-config"),
-          ]);
-          const payload = await getPayload({ config });
-          return payload.findGlobal({ slug: "header", draft: false });
-        }, null)
-      : null;
+  let header: Awaited<ReturnType<typeof queryGlobal>>;
+  try {
+    header = await queryGlobal("header");
+  } catch (error) {
+    header = await serveUncachedFallback(null, error);
+  }
 
   const rows = (header?.nav as NavRow[] | undefined) ?? [];
   const navLinks: NavItem[] = rows

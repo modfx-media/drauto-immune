@@ -16,6 +16,8 @@ import { buildStateConditionJsonLd, buildFrontRangeCityJsonLd } from "@/lib/nati
 import { cmsMetadata } from "@/lib/cms/metadata";
 import { areaOgImage, SITE_URL } from "@/lib/site";
 
+export const revalidate = 3600;
+
 /** Colorado also serves Denver at this route position; all states serve condition pages. */
 export async function generateStaticParams() {
   const params: { state: string; topic: string }[] = [];

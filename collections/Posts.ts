@@ -1,10 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { emptyToNull } from "@/lib/cms/empty-to-null";
 import { previewFromPath } from "@/lib/cms/preview";
-import {
-  revalidatePostAfterChange,
-  revalidatePostAfterDelete,
-} from "@/lib/cms/revalidate";
+import { contentCollectionHooks } from "@/lib/cms/revalidate";
 import type { CollectionBeforeChangeHook } from "payload";
 import { authenticated, authenticatedOrPublished } from "./access";
 import { identityFields, seoFields } from "./seoFields";
@@ -54,8 +51,7 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     beforeChange: [generateBlogPathFromSlug],
-    afterChange: [revalidatePostAfterChange],
-    afterDelete: [revalidatePostAfterDelete],
+    ...contentCollectionHooks("posts"),
   },
   fields: [
     {

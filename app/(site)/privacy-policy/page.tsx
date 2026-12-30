@@ -10,6 +10,8 @@ const TITLE = "Privacy Policy | Dr. Autoimmune";
 const DESCRIPTION =
   "How Dr. Autoimmune, a Boulder, Colorado functional medicine practice, collects, uses, and protects personal and health-related information.";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/privacy-policy", {
     title: TITLE,
