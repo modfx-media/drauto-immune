@@ -46,7 +46,7 @@ export default async function BlogSlugPage({
 
   if (!isBlogPostSlug(slug)) {
     return (
-      <CMSRoute path={path}>
+      <CMSRoute path={path} missing="notFound">
         <PostNotFound />
       </CMSRoute>
     );

@@ -203,5 +203,15 @@ export function mergeSitemapEntries(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  return mergeSitemapEntries(hardcodedSitemap(), await querySitemapEntries());
+  try {
+    return mergeSitemapEntries(hardcodedSitemap(), await querySitemapEntries());
+  } catch (error) {
+    // A failed regeneration must throw so Next keeps the previous sitemap.
+    // During `next build`, fall back to the designed URL list so the build succeeds.
+    if (process.env.NEXT_PHASE === "phase-production-build") {
+      console.error("[cms]", error);
+      return hardcodedSitemap();
+    }
+    throw error;
+  }
 }

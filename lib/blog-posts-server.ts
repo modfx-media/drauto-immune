@@ -7,6 +7,7 @@
  */
 import { getPageContent } from "./content";
 import { queryPublishedPosts } from "@/lib/cms/queries";
+import { serveUncachedFallback } from "@/lib/cms/safe";
 import {
   blogFeaturedImageFallbacks,
   blogPostSlugs,
@@ -44,7 +45,19 @@ export async function getAllBlogPosts(): Promise<BlogPostSummary[]> {
     .filter((post): post is BlogPostSummary => post !== null);
 
   const bySlug = new Map<string, BlogPostSummary>(hardcoded.map((post) => [post.slug, post]));
-  const cms = await queryPublishedPosts();
+  let cms: Awaited<ReturnType<typeof queryPublishedPosts>>;
+  try {
+    cms = await queryPublishedPosts();
+  } catch (error) {
+    // Hardcoded posts only, and only on an uncached render, so a CMS blip
+    // cannot freeze a partial blog list into the ISR page.
+    return serveUncachedFallback(
+      sortNewestFirst(hardcoded).filter(
+        (post) => post.slug !== "break-through-weight-and-fatigue-plateaus",
+      ),
+      error,
+    );
+  }
   if (cms) {
     for (const post of cms) {
       const existing = bySlug.get(post.slug);

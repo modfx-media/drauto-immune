@@ -112,7 +112,7 @@ export async function queryRoutedContentByPath(path: string): Promise<RoutedDoc 
   if (!cmsConfigured()) return null;
   const normalized = normalizeCmsPath(path);
   if (!normalized) return null;
-  return withCMS(() => loadPublishedRoutedContent(normalized), null);
+  return withCMS(() => loadPublishedRoutedContent(normalized));
 }
 
 /** Editor-only lookup for /next/draft. Never cached and never used by public routes. */
@@ -123,7 +123,7 @@ export async function queryDraftRoutedContentByPath(path: string): Promise<Route
   return withCMS(async () => {
     const payload = await getCmsPayload();
     return findRoutedDoc(payload, normalized, "draft");
-  }, null);
+  });
 }
 
 const loadPublishedPosts = unstable_cache(
@@ -185,7 +185,7 @@ const loadPublishedPosts = unstable_cache(
 /** Published posts for the blog hub + generateStaticParams (future-dated filtered by plugin). */
 export async function queryPublishedPosts(): Promise<CmsPostSummary[] | null> {
   if (!cmsConfigured()) return null;
-  return withCMS(() => loadPublishedPosts(), null);
+  return withCMS(() => loadPublishedPosts());
 }
 
 export async function queryPublishedPostSlugs(): Promise<string[]> {
@@ -245,7 +245,7 @@ const loadSitemapEntries = unstable_cache(
 
 export async function querySitemapEntries(): Promise<SitemapDoc[] | null> {
   if (!cmsConfigured()) return null;
-  return withCMS(() => loadSitemapEntries(), null);
+  return withCMS(() => loadSitemapEntries());
 }
 
 const loadGlobal = unstable_cache(
@@ -260,5 +260,5 @@ const loadGlobal = unstable_cache(
 
 export async function queryGlobal(slug: CmsGlobalSlug): Promise<Record<string, unknown> | null> {
   if (!cmsConfigured()) return null;
-  return withCMS(() => loadGlobal(slug), null);
+  return withCMS(() => loadGlobal(slug));
 }

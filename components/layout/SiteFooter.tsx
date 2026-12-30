@@ -1,6 +1,7 @@
 import Footer from "@/components/layout/Footer";
 import { QUICK_LINKS } from "@/components/layout/footer-links";
 import { queryGlobal } from "@/lib/cms/queries";
+import { serveUncachedFallback } from "@/lib/cms/safe";
 
 type LinkRow = {
   label?: string | null;
@@ -43,7 +44,12 @@ function mapLinks(rows: LinkRow[] | null | undefined) {
 }
 
 export default async function SiteFooter() {
-  const footer = await queryGlobal("footer");
+  let footer: Awaited<ReturnType<typeof queryGlobal>>;
+  try {
+    footer = await queryGlobal("footer");
+  } catch (error) {
+    footer = await serveUncachedFallback(null, error);
+  }
 
   const quickLinks = withCareersLink(mapLinks(footer?.quickLinks as LinkRow[] | undefined));
   const servicesLinks = mapLinks(footer?.servicesLinks as LinkRow[] | undefined);

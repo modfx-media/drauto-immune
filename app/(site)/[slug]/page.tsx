@@ -42,7 +42,7 @@ export default async function BlogPostPage({
   // CMSRoute overlays published CMS docs; PostNotFound runs only when CMS misses.
   if (!isBlogPostSlug(slug)) {
     return (
-      <CMSRoute path={path}>
+      <CMSRoute path={path} missing="notFound">
         <PostNotFound />
       </CMSRoute>
     );
