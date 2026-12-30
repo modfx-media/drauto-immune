@@ -31,6 +31,8 @@ const AREA_HUB_METADATA: Metadata = {
   },
 };
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/areas-we-serve", AREA_HUB_METADATA);
 }

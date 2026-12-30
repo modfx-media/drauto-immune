@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/content";
 import { getAllBlogPosts } from "@/lib/blog-posts-server";
 import { buildBlogHubJsonLd } from "@/lib/marketing-jsonld";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/blog", () => buildMetadata("blog"));

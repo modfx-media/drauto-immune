@@ -1,6 +1,6 @@
 import Footer from "@/components/layout/Footer";
 import { QUICK_LINKS } from "@/components/layout/footer-links";
-import { withCMS } from "@/lib/cms/safe";
+import { queryGlobal } from "@/lib/cms/queries";
 
 type LinkRow = {
   label?: string | null;
@@ -43,17 +43,7 @@ function mapLinks(rows: LinkRow[] | null | undefined) {
 }
 
 export default async function SiteFooter() {
-  const footer =
-    process.env.DATABASE_URL && process.env.PAYLOAD_SECRET
-      ? await withCMS(async () => {
-          const [{ getPayload }, { default: config }] = await Promise.all([
-            import("payload"),
-            import("@payload-config"),
-          ]);
-          const payload = await getPayload({ config });
-          return payload.findGlobal({ slug: "footer", draft: false });
-        }, null)
-      : null;
+  const footer = await queryGlobal("footer");
 
   const quickLinks = withCareersLink(mapLinks(footer?.quickLinks as LinkRow[] | undefined));
   const servicesLinks = mapLinks(footer?.servicesLinks as LinkRow[] | undefined);

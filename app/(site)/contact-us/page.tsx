@@ -6,6 +6,8 @@ import { withUnifiedMedicalClinic } from "@/lib/organization-jsonld";
 import ContactUsPage from "@/components/pages/ContactUsPage";
 import { buildMetadata, getPageContent } from "@/lib/content";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/contact-us", () => buildMetadata("contact-us"));
 }

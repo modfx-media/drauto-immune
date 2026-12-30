@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { emptyToNull } from "@/lib/cms/empty-to-null";
 import { previewFromPath } from "@/lib/cms/preview";
+import { contentCollectionHooks } from "@/lib/cms/revalidate";
 import { authenticated, authenticatedOrPublished } from "./access";
 import { generatePathFromSlug } from "./generatePath";
 import { identityFields, seoFields } from "./seoFields";
@@ -29,6 +30,7 @@ export const Pages: CollectionConfig = {
   },
   hooks: {
     beforeChange: [generatePathFromSlug],
+    ...contentCollectionHooks("pages"),
   },
   fields: [
     {

@@ -8,6 +8,8 @@ import { cmsMetadata } from "@/lib/cms/metadata";
 import { buildStateHubJsonLd } from "@/lib/national-jsonld";
 import { areaOgImage, SITE_URL } from "@/lib/site";
 
+export const revalidate = 3600;
+
 export async function generateStaticParams() {
   return [{ state: "colorado" }];
 }

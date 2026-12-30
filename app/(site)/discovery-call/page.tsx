@@ -6,6 +6,8 @@ import DiscoveryCallPage from "@/components/pages/DiscoveryCallPage";
 import { buildMetadata } from "@/lib/content";
 import { buildDiscoveryCallJsonLd } from "@/lib/marketing-jsonld";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/discovery-call", () => buildMetadata("discovery-call"));
 }

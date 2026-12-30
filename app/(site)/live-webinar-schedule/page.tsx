@@ -9,6 +9,8 @@ const TITLE = "Live Webinar Schedule | Dr. Autoimmune";
 const DESCRIPTION =
   "Upcoming live webinar sessions with Dr. Autoimmune on autoimmune and thyroid health, with registration links for each date.";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/live-webinar-schedule", {
     title: TITLE,

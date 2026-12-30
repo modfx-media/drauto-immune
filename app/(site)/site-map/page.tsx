@@ -3,6 +3,8 @@ import { CMSRoute } from "@/components/cms/CMSRoute";
 import { cmsMetadata } from "@/lib/cms/metadata";
 import SiteMapPage from "@/components/pages/SiteMapPage";
 
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   return cmsMetadata("/site-map", {
     title: "Site Directory | Dr. Autoimmune",

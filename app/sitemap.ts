@@ -11,7 +11,7 @@ import { LEARN_PAGES } from "@/content/learn-data";
 import { STATE_CONDITIONS, STATES } from "@/content/national-data";
 
 
-export const revalidate = 300;
+export const revalidate = 3600;
 const NATIONAL_DATE_PUBLISHED = new Date("2026-09-29");
 const REDIRECTED = redirectedSitemapPaths();
 

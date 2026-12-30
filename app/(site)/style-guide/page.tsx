@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Accent, Badge, Button, Card, Container, Section } from "@/components/ui";
 
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   title: "Design System · Dr. Autoimmune",
   robots: "noindex, nofollow",

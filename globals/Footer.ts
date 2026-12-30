@@ -1,3 +1,4 @@
+import { globalHooks } from "@/lib/cms/revalidate";
 import type { GlobalConfig } from "payload";
 
 const linkFields = [
@@ -21,6 +22,7 @@ export const Footer: GlobalConfig = {
   access: {
     read: () => true,
   },
+  hooks: globalHooks("footer"),
   fields: [
     {
       name: "quickLinks",

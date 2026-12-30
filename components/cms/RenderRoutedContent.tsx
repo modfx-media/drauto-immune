@@ -15,7 +15,7 @@ function slugFromDoc(doc: Record<string, unknown>): string | null {
   return parts[parts.length - 1] ?? null;
 }
 
-function pageFromCmsDoc(doc: Record<string, unknown>): PageContent | null {
+export function pageFromCmsDoc(doc: Record<string, unknown>): PageContent | null {
   const slug = slugFromDoc(doc);
   if (!slug) return null;
 
