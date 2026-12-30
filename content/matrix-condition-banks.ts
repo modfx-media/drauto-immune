@@ -255,7 +255,7 @@ export const RELATED_CARE_PARAGRAPHS: ((c: PageContext & { siblingCount: number 
   (c) =>
     `Where to go next depends on your question. The main guide covers ${c.condLower} in depth. The ${c.state} pages for related conditions cover how care works for those topics. The hub explains how the practice serves different states, and the discovery call page is the direct route to a conversation.`,
   (c) =>
-    `If you want more background before booking, start with the full ${c.condLower} guide, or browse related conditions for ${c.state} below. When you are ready, the discovery call page lets you ask about availability, and the hub page explains how the practice works across the country.`,
+    `If you want more background before booking, start with the full ${c.condLower} guide, or browse related conditions for ${c.state} below. When you are ready, the discovery call page lets you ask about availability, and the main practice page explains how the practice works across the country.`,
 ];
 
 export const REGIONAL_CLOSERS: ((c: PageContext) => string)[] = [
