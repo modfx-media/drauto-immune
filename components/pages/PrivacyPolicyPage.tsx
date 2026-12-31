@@ -167,6 +167,36 @@ export default function PrivacyPolicyPage() {
             </p>
           </Reveal>
 
+          {/* Standard Microsoft Clarity disclosure used across the ModFX privacy-policy rollout. */}
+          <Reveal className={CARD}>
+            <h2 className="text-2xl font-extrabold text-ink">Microsoft Clarity</h2>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft">
+              <p>
+                We partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with
+                our website through behavioral metrics, heatmaps, and session replay to improve and market our
+                products/services.
+              </p>
+              <p>
+                Website usage data is captured using first- and third-party cookies and other tracking technologies to
+                determine the popularity of products/services and online activity.
+              </p>
+              <p>We also use this information for site optimization, fraud/security purposes, and advertising.</p>
+              <p>
+                For more information about how Microsoft collects and uses your data, visit the Microsoft Privacy
+                Statement at{" "}
+                <a
+                  href="https://privacy.microsoft.com/en-US/privacystatement"
+                  className="font-medium text-primary hover:underline"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  https://privacy.microsoft.com/en-US/privacystatement
+                </a>
+                .
+              </p>
+            </div>
+          </Reveal>
+
           <Reveal className={CARD}>
             <h2 className="text-2xl font-extrabold text-ink">Your Choices</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-ink-soft">
